@@ -13,10 +13,6 @@ mongoose.connect(process.env.MONGO_URI)
 app.get('/', (req, res) => {
   res.send('Server is up and database connection is being attempted!');
 });
-
-app.listen(port, () => {
-  console.log(`Server is listening at http://localhost:${port}`);
-});
 const doubtRoutes = require('./routes/doubtRoutes');
 
 // Middleware to parse JSON data sent by the user
@@ -24,3 +20,7 @@ app.use(express.json());
 
 // Use the doubt routes
 app.use('/api/doubts', doubtRoutes);
+
+app.listen(port, () => {
+  console.log(`Server is listening at http://localhost:${port}`);
+});
